@@ -2,7 +2,7 @@
 import * as THREE from "three";
 
 // Change this URL when deploying the backend.
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://neon-ai-oeso.onrender.com";
 
 const messagesContainer = document.getElementById("messages");
 const chatArea = document.getElementById("chatArea");
