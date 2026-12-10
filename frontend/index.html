@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEON AI | Intelligent Assistant</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">N</div>
+            <div class="brand-name">NEON<span>AI</span></div>
+        </div>
+
+        <button class="new-chat-btn" id="newChatBtn">
+            <span>＋</span> New conversation
+        </button>
+
+        <div class="sidebar-section">
+            <div class="section-heading">WORKSPACE</div>
+
+            <div class="sidebar-item active">
+                <span>◈</span> AI Assistant
+            </div>
+
+            <div class="sidebar-item">
+                <span>⌘</span> Token analytics
+            </div>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="connection-card">
+                <div class="connection-indicator"></div>
+                <div>
+                    <strong>System online</strong>
+                    <small>Groq API connected</small>
+                </div>
+            </div>
+
+            <div class="sidebar-version">NEON AI · VERSION 1.0</div>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <div class="mobile-logo">N</div>
+
+                <div>
+                    <h3>AI Assistant</h3>
+                    <p>Your intelligent workspace</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="model-label">
+                    <span></span>
+                    GROQ POWERED
+                </div>
+
+                <div class="token-dashboard">
+
+                    <div class="token-card">
+                        <span>INPUT</span>
+                        <strong id="inputTokens">0</strong>
+                    </div>
+
+                    <div class="token-card">
+                        <span>OUTPUT</span>
+                        <strong id="outputTokens">0</strong>
+                    </div>
+
+                    <div class="token-card total-card">
+                        <span>TOTAL</span>
+                        <strong id="totalTokens">0</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="chat-area" id="chatArea">
+
+            <div class="welcome-screen" id="welcomeScreen">
+
+                <div class="orb-glow">
+                    <div id="orb-container"></div>
+                </div>
+
+                <div class="welcome-badge">
+                    <span></span> YOUR AI COMPANION
+                </div>
+
+                <h1>Think beyond.<br><span>Build with Neon.</span></h1>
+
+                <p>
+                    An intelligent assistant designed to help you
+                    explore ideas, solve problems and create.
+                </p>
+
+                <div class="suggestions">
+
+                    <button class="suggestion"
+                        data-prompt="Explain artificial intelligence in simple terms.">
+                        <span>✦</span>
+                        Explain AI
+                    </button>
+
+                    <button class="suggestion"
+                        data-prompt="Give me a Python programming practice question.">
+                        <span>⌘</span>
+                        Practice Python
+                    </button>
+
+                    <button class="suggestion"
+                        data-prompt="Explain how LangGraph works with an example.">
+                        <span>◈</span>
+                        Learn LangGraph
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="messages" id="messages"></div>
+
+        </section>
+
+
+        <footer class="input-section">
+
+            <div class="input-wrapper">
+
+                <div class="input-box">
+
+                    <textarea
+                        id="messageInput"
+                        rows="1"
+                        placeholder="Ask Neon anything..."
+                    ></textarea>
+
+                    <button id="sendBtn" class="send-btn"
+                        aria-label="Send message">
+                        <span>↑</span>
+                    </button>
+
+                </div>
+
+                <div class="input-bottom">
+                    <span>SHIFT + ENTER FOR NEW LINE</span>
+                    <span>NEON AI CAN MAKE MISTAKES</span>
+                </div>
+
+            </div>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
